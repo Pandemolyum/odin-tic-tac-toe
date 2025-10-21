@@ -130,6 +130,7 @@ addEventListener('click', (e) => {
 
         const parent = e.target.parentNode;
         const i = Array.from(parent.parentNode.children).indexOf(parent);
+        parent.style.pointerEvents = "none";
         board.setBoard(i);
     }
 
