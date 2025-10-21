@@ -40,22 +40,22 @@ function createGameController() {
         if (isGameOver(newBoard)) {
             if (activePlayer) {
                 player1.incPlayerScore();
-                console.log(player1.getPlayerName() + " wins!");
+                displayController.displayMessage(player1.getPlayerName() + " wins!");
             } else {
                 player0.incPlayerScore();
-                console.log(player0.getPlayerName() + " wins!");
+                displayController.displayMessage(player0.getPlayerName() + " wins!");
             }
 
-            console.log(`The score is ${player0.getPlayerScore()}-${player1.getPlayerScore()}`);
+            displayController.displayMessage(`The score is ${player0.getPlayerScore()}-${player1.getPlayerScore()}`);
 
         } else {
             activePlayer = !activePlayer;
-            console.log(`It is player ${+activePlayer}'s turn.`);
+            displayController.displayMessage(`It is player ${+activePlayer}'s turn`);
         }
     }
 
     function isGameOver(board) {
-        console.log(board)
+        displayController.displayMessage(board)
         const winPositions = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
         if (winPositions.some((win) => win.every((winPos) => board[winPos] === false) || 
                                        win.every((winPos) => board[winPos] === true))) {
@@ -81,7 +81,12 @@ function createDisplayController() {
                      ${+board[6]} ${+board[7]} ${+board[8]}`)
     }
 
-    return {displayBoard};
+    function displayMessage(msg) {
+        const p = document.querySelector('#message');
+        p.textContent = msg;
+    }
+
+    return {displayBoard, displayMessage};
 }
 
 
@@ -92,3 +97,4 @@ player0.setPlayerName("Second Player");
 const player1 = createPlayer();
 const gameController = createGameController();
 const displayController = createDisplayController();
+
