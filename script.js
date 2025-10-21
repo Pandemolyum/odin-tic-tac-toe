@@ -36,6 +36,7 @@ function createGameController() {
     let activePlayer = false;
 
     const getActivePlayer = () => activePlayer;
+    const setActivePlayer = (bool) => activePlayer = bool;
 
     function onMarkPlaced(newBoard) {
         if (isGameOver(newBoard) === -1) {
@@ -77,7 +78,7 @@ function createGameController() {
         return false;
     }
 
-    return {getActivePlayer, onMarkPlaced, isGameOver};
+    return {getActivePlayer, setActivePlayer, onMarkPlaced, isGameOver};
 };
 
 
@@ -143,6 +144,7 @@ addEventListener('click', (e) => {
         }
 
         board.resetBoard();
+        gameController.setActivePlayer(false);
     }
 
     if (e.target.id === "reset-score") {
