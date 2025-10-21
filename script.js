@@ -40,9 +40,11 @@ function createGameController() {
         if (isGameOver(newBoard)) {
             if (activePlayer) {
                 player1.incPlayerScore();
+                displayController.incScoreDisplay(1);
                 displayController.displayMessage(player1.getPlayerName() + " wins!");
             } else {
                 player0.incPlayerScore();
+                displayController.incScoreDisplay(0);
                 displayController.displayMessage(player0.getPlayerName() + " wins!");
             }
 
@@ -85,7 +87,12 @@ function createDisplayController() {
         p.textContent = msg;
     }
 
-    return {displayBoard, displayMessage};
+    function incScoreDisplay(player) {
+        const scoreDiv = document.querySelectorAll('.score');
+        scoreDiv[player].textContent++;
+    }
+
+    return {displayBoard, displayMessage, incScoreDisplay};
 }
 
 
