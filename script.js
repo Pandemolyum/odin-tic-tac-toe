@@ -37,7 +37,9 @@ function createGameController() {
     const getActivePlayer = () => activePlayer;
 
     function onMarkPlaced(newBoard) {
-        if (isGameOver(newBoard)) {
+        if (isGameOver(newBoard) === -1) {
+            displayController.displayMessage("It's a tie!");
+        } else if (isGameOver(newBoard) === true) {
             if (activePlayer) {
                 player1.incPlayerScore();
                 displayController.incScoreDisplay(1);
@@ -62,6 +64,11 @@ function createGameController() {
                                        win.every((winPos) => board[winPos] === true))) {
             return true;
         }
+
+        if (board.every((cell) => cell !== -1)) {
+            return -1;
+        }
+
         return false;
     }
 
