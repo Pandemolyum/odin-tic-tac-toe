@@ -99,7 +99,13 @@ function createDisplayController() {
         scoreDiv[player].textContent++;
     }
 
-    return {displayBoard, displayMessage, incScoreDisplay};
+    function resetScoreDisplay() {
+        const scoreDiv = document.querySelectorAll('.score');
+        scoreDiv[0].textContent = 0;
+        scoreDiv[1].textContent = 0;
+    }
+
+    return {displayBoard, displayMessage, incScoreDisplay, resetScoreDisplay};
 }
 
 
@@ -130,4 +136,8 @@ addEventListener('click', (e) => {
     // if (e.target.id === "new-game") {
         
     // }
+
+    if (e.target.id === "reset-score") {
+        displayController.resetScoreDisplay();
+    }
 });
