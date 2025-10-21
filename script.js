@@ -1,0 +1,93 @@
+function createBoard() {
+    let board = [-1, -1, -1,
+                 -1, -1, -1,
+                 -1, -1, -1];
+    
+    const getBoard = () => board;
+    const setBoard = (position) => {
+        if (board[position] === -1) {
+            board[position] = gameController.getActivePlayer();
+            gameController.onMarkPlaced(board);
+            displayController.displayBoard(board);
+        }
+    };
+    const resetBoard = () => {board = [-1, -1, -1,
+                                       -1, -1, -1,
+                                       -1, -1, -1]};
+    return {getBoard, setBoard, resetBoard};
+};
+
+
+function createPlayer() {
+    let playerName = "Player";
+    let playerScore = 0;
+
+    const getPlayerName = () => playerName;
+    const getPlayerScore = () => playerScore;
+    const setPlayerName = (name) => playerName = name;
+    const incPlayerScore = () => playerScore++;
+
+    return {getPlayerName, getPlayerScore, setPlayerName, incPlayerScore};
+}
+
+
+function createGameController() {
+    let activePlayer = false;
+
+    const getActivePlayer = () => activePlayer;
+
+    function onMarkPlaced(newBoard) {
+        if (isGameOver(newBoard)) {
+            if (activePlayer) {
+                player1.incPlayerScore();
+                console.log(player1.getPlayerName() + " wins!");
+            } else {
+                player0.incPlayerScore();
+                console.log(player0.getPlayerName() + " wins!");
+            }
+
+            console.log(`The score is ${player0.getPlayerScore()}-${player1.getPlayerScore()}`);
+
+        } else {
+            activePlayer = !activePlayer;
+            console.log(`It is player ${+activePlayer}'s turn.`);
+        }
+    }
+
+    function isGameOver(board) {
+        console.log(board)
+        const winPositions = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+        if (winPositions.some((win) => win.every((winPos) => board[winPos] === false) || 
+                                       win.every((winPos) => board[winPos] === true))) {
+            return true;
+        }
+        return false;
+    }
+
+    return {getActivePlayer, onMarkPlaced, isGameOver};
+};
+
+// TODO DisplayController
+    // display activePlayer
+    // update board display
+    // display win
+    // reset game if start new game button clicked
+    // allow players to write their names
+function createDisplayController() {
+    function displayBoard(board) {
+        console.log(`${+board[0]} ${+board[1]} ${+board[2]}
+                     ${+board[3]} ${+board[4]} ${+board[5]}
+                     ${+board[6]} ${+board[7]} ${+board[8]}`)
+    }
+
+    return {displayBoard};
+}
+
+
+const board = createBoard();
+const player0 = createPlayer();
+player0.setPlayerName("First Player");
+player0.setPlayerName("Second Player");
+const player1 = createPlayer();
+const gameController = createGameController();
+const displayController = createDisplayController();
