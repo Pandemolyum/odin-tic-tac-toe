@@ -26,8 +26,9 @@ function createPlayer() {
     const getPlayerScore = () => playerScore;
     const setPlayerName = (name) => playerName = name;
     const incPlayerScore = () => playerScore++;
+    const resetPlayerScore = () => playerScore = 0;
 
-    return {getPlayerName, getPlayerScore, setPlayerName, incPlayerScore};
+    return {getPlayerName, getPlayerScore, setPlayerName, incPlayerScore, resetPlayerScore};
 }
 
 
@@ -148,5 +149,7 @@ addEventListener('click', (e) => {
 
     if (e.target.id === "reset-score") {
         displayController.resetScoreDisplay();
+        player0.resetPlayerScore();
+        player1.resetPlayerScore();
     }
 });
