@@ -52,7 +52,7 @@ h2 {
     background-color: black;
 }
 
-.grid > div {
+.grid > a {
     font-size: 5rem;
     background-color: #fff;
     padding: 1rem;

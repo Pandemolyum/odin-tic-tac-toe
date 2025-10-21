@@ -55,7 +55,6 @@ function createGameController() {
     }
 
     function isGameOver(board) {
-        displayController.displayMessage(board)
         const winPositions = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
         if (winPositions.some((win) => win.every((winPos) => board[winPos] === false) || 
                                        win.every((winPos) => board[winPos] === true))) {
@@ -98,3 +97,23 @@ const player1 = createPlayer();
 const gameController = createGameController();
 const displayController = createDisplayController();
 
+addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    if (e.target.nodeName === "IMG" && e.target.getAttribute("src") === "img/empty.png" &&
+        !gameController.isGameOver(board.getBoard())) {
+        if (gameController.getActivePlayer()) {
+            e.target.src = "img/retro_o.png";
+        } else {
+            e.target.src = "img/retro_x.png";
+        }
+
+        const parent = e.target.parentNode;
+        const i = Array.from(parent.parentNode.children).indexOf(parent);
+        board.setBoard(i);
+    }
+
+    // if (e.target.id === "new-game") {
+        
+    // }
+});
