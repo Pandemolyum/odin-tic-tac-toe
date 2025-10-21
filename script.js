@@ -73,6 +73,7 @@ function createGameController() {
     // display win
     // reset game if start new game button clicked
     // allow players to write their names
+    // allow players to reset the score
 function createDisplayController() {
     function displayBoard(board) {
         console.log(`${+board[0]} ${+board[1]} ${+board[2]}
