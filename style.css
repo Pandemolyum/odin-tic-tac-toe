@@ -20,14 +20,18 @@ body {
 }
 
 h1,
-h2 {
+input {
     font-family: 'Retrotech';
     font-size: 5rem;
     justify-self: center;
 }
 
-h2 {
+input {
+    font-family: 'Retron2000';
     font-size: 2rem;
+    text-align: center;
+    padding: 0.5rem;
+    width: 16rem;
 }
 
 .container {

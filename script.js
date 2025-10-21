@@ -55,7 +55,11 @@ function createGameController() {
 
         } else {
             activePlayer = !activePlayer;
-            displayController.displayMessage(`It is player ${+activePlayer}'s turn`);
+            if (activePlayer) {
+                displayController.displayMessage(`It is ${player1.getPlayerName()}'s turn`);
+            } else {
+                displayController.displayMessage(`It is ${player0.getPlayerName()}'s turn`);
+            }
         }
     }
 
@@ -76,13 +80,7 @@ function createGameController() {
     return {getActivePlayer, onMarkPlaced, isGameOver};
 };
 
-// TODO DisplayController
-    // display activePlayer
-    // update board display
-    // display win
-    // reset game if start new game button clicked
-    // allow players to write their names
-    // allow players to reset the score
+
 function createDisplayController() {
     function displayBoard(board) {
         console.log(`${+board[0]} ${+board[1]} ${+board[2]}
@@ -112,9 +110,9 @@ function createDisplayController() {
 
 const board = createBoard();
 const player0 = createPlayer();
-player0.setPlayerName("First Player");
-player0.setPlayerName("Second Player");
+player0.setPlayerName("Player 1");
 const player1 = createPlayer();
+player1.setPlayerName("Player 2");
 const gameController = createGameController();
 const displayController = createDisplayController();
 
@@ -153,3 +151,13 @@ addEventListener('click', (e) => {
         player1.resetPlayerScore();
     }
 });
+
+for (let input of document.querySelectorAll("input")) {
+    input.addEventListener('blur', (e) => {
+        if (e.target.placeholder === "Player 1") {
+            player0.setPlayerName(e.target.value);
+        } else {
+            player1.setPlayerName(e.target.value);
+        }
+    });
+}
