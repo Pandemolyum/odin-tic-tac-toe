@@ -134,9 +134,17 @@ addEventListener('click', (e) => {
         board.setBoard(i);
     }
 
-    // if (e.target.id === "new-game") {
-        
-    // }
+    if (e.target.id === "new-game") {
+        const gridDiv = document.querySelector('.grid');
+        for (elem of gridDiv.children) {
+            elem.style.pointerEvents = "auto";
+            for (img of elem.children) {
+                img.src = "img/empty.png";
+            }
+        }
+
+        board.resetBoard();
+    }
 
     if (e.target.id === "reset-score") {
         displayController.resetScoreDisplay();
